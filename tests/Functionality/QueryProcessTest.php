@@ -8,7 +8,7 @@ use PlacetoPay\MPI\Tests\BaseTestCase;
 
 class QueryProcessTest extends BaseTestCase
 {
-    public function create($overwrite = []): MPIService
+    public function create($overwrite = [])
     {
         return new MPIService(array_merge([
             'url' => getenv('MPI_URL'),
@@ -17,7 +17,7 @@ class QueryProcessTest extends BaseTestCase
         ], $overwrite));
     }
 
-    public function testItObtainsAQuerySuccessfully(): void
+    public function testItObtainsAQuerySuccessfully()
     {
         $mpi = $this->create();
 
@@ -30,7 +30,7 @@ class QueryProcessTest extends BaseTestCase
         $this->assertEquals('Z8UuHYF8Epz46M8V/MkGJDl2Y5E=', $response->xid());
     }
 
-    public function testItDoesNotAuthenticateWhenResponseIsInvalid(): void
+    public function testItDoesNotAuthenticateWhenResponseIsInvalid()
     {
         $mpi = $this->create();
 
@@ -43,7 +43,7 @@ class QueryProcessTest extends BaseTestCase
         $this->assertEquals('0CI2blBv4uSnIqelFXJX0mV+fMg=', $response->xid());
     }
 
-    public function testItDoesNotFallForInvalidAuthentications(): void
+    public function testItDoesNotFallForInvalidAuthentications()
     {
         $mpi = $this->create();
 
@@ -56,7 +56,7 @@ class QueryProcessTest extends BaseTestCase
         $this->assertEquals('UbRrlDARTXFT8GVALigF4MDyhkk=', $response->xid());
     }
 
-    public function testItGetsAnArrayWithTheInformation(): void
+    public function testItGetsAnArrayWithTheInformation()
     {
         $mpi = $this->create();
 
@@ -74,7 +74,7 @@ class QueryProcessTest extends BaseTestCase
         ], $response->toArray());
     }
 
-    public function testItObtainsQueryVersionTwoSuccessfully(): void
+    public function testItObtainsQueryVersionTwoSuccessfully()
     {
         $mpi = $this->create([
             '3dsVersion' => MPI::VERSION_TWO,
@@ -94,7 +94,7 @@ class QueryProcessTest extends BaseTestCase
         $this->assertEquals('05', $response->eci());
     }
 
-    public function testItDoesAuthenticateOnTreeDSServer(): void
+    public function testItDoesAuthenticateOnTreeDSServer()
     {
         $mpi = $this->create([
             '3dsVersion' => MPI::VERSION_TWO,
@@ -107,7 +107,7 @@ class QueryProcessTest extends BaseTestCase
         $this->assertEquals('U', $response->authenticated());
     }
 
-    public function testItHandlesTheNewQueryResponseOnV2(): void
+    public function testItHandlesTheNewQueryResponseOnV2()
     {
         $mpi = $this->create([
             '3dsVersion' => MPI::VERSION_TWO,
@@ -120,7 +120,7 @@ class QueryProcessTest extends BaseTestCase
         $this->assertEquals('Y', $response->authenticated());
     }
 
-    public function testItHandlesANonEnrolledInsteadOfError(): void
+    public function testItHandlesANonEnrolledInsteadOfError()
     {
         $mpi = $this->create([
             '3dsVersion' => MPI::VERSION_TWO,

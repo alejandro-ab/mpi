@@ -8,7 +8,7 @@ use PlacetoPay\MPI\Tests\BaseTestCase;
 
 class LookupRequestTest extends BaseTestCase
 {
-    public function testItHandlesARequestOnVersionOne(): void
+    public function testItHandlesARequestOnVersionOne()
     {
         $data = [
             'payer' => [
@@ -43,7 +43,7 @@ class LookupRequestTest extends BaseTestCase
         ], $request->toArray());
     }
 
-    public function testItParsesSuccessfullyARequest(): void
+    public function testItParsesSuccessfullyARequest()
     {
         $data = [
             'payer' => [
@@ -77,7 +77,7 @@ class LookupRequestTest extends BaseTestCase
         ], $request->toArray());
     }
 
-    public function testItHandlesASubscriptionRequest(): void
+    public function testItHandlesASubscriptionRequest()
     {
         $data = [
             'payer' => [

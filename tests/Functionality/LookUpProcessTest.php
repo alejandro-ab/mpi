@@ -12,7 +12,7 @@ use PlacetoPay\MPI\Tests\BaseTestCase;
 
 class LookUpProcessTest extends BaseTestCase
 {
-    public function create($overwrite = []): MPIService
+    public function create($overwrite = [])
     {
         return new MPIService(array_merge([
             'url' => getenv('MPI_URL'),
@@ -21,7 +21,7 @@ class LookUpProcessTest extends BaseTestCase
         ], $overwrite));
     }
 
-    public function testItConstructTheEntityCorrectly(): void
+    public function testItConstructTheEntityCorrectly()
     {
         $mpi = $this->create();
 
@@ -41,19 +41,19 @@ class LookUpProcessTest extends BaseTestCase
         $this->assertEquals('https://dnetix.co/ping/3ds', $response->processUrl());
     }
 
-    public function testItFailsIfNotURLProvided(): void
+    public function testItFailsIfNotURLProvided()
     {
         $this->expectException(MPIException::class);
         $this->create(['url' => null]);
     }
 
-    public function testItInstantiateTheGuzzleLibrary(): void
+    public function testItInstantiateTheGuzzleLibrary()
     {
         $mpi = $this->create(['client' => null]);
         $this->assertNotNull($mpi);
     }
 
-    public function testItSendsTheInstallmentsCorrectly(): void
+    public function testItSendsTheInstallmentsCorrectly()
     {
         $mpi = $this->create();
 
@@ -72,7 +72,7 @@ class LookUpProcessTest extends BaseTestCase
         $this->assertFalse($response->canAuthenticate(), 'Card is not registered');
     }
 
-    public function testItValidatesTheInstallmentsCorrectly(): void
+    public function testItValidatesTheInstallmentsCorrectly()
     {
         $this->expectException(MPIException::class);
         $mpi = $this->create();
@@ -91,7 +91,7 @@ class LookUpProcessTest extends BaseTestCase
         $this->assertFalse($response->canAuthenticate(), 'Card is not registered');
     }
 
-    public function testItChangesTheApiKeyOnDemand(): void
+    public function testItChangesTheApiKeyOnDemand()
     {
         $mpi = $this->create();
 
@@ -111,7 +111,7 @@ class LookUpProcessTest extends BaseTestCase
         $this->assertFalse($response->canAuthenticate());
     }
 
-    public function testItChangesTheApiKeyOnDemandInvalid(): void
+    public function testItChangesTheApiKeyOnDemandInvalid()
     {
         $this->expectException(MPIException::class);
         $mpi = $this->create();
@@ -132,7 +132,7 @@ class LookUpProcessTest extends BaseTestCase
         $this->assertFalse($response->canAuthenticate());
     }
 
-    public function testItSendsCorrectlyTheRedirectUrl(): void
+    public function testItSendsCorrectlyTheRedirectUrl()
     {
         $mpi = $this->create();
 
@@ -152,7 +152,7 @@ class LookUpProcessTest extends BaseTestCase
         $this->assertIsArray($response->toArray());
     }
 
-    public function testItValidatesCorrectlyTheRedirectUrl(): void
+    public function testItValidatesCorrectlyTheRedirectUrl()
     {
         $this->expectException(MPIException::class);
         $mpi = $this->create();
@@ -171,7 +171,7 @@ class LookUpProcessTest extends BaseTestCase
         $this->assertFalse($response->canAuthenticate());
     }
 
-    public function testItConstructTheVersionTwoEntityCorrectly(): void
+    public function testItConstructTheVersionTwoEntityCorrectly()
     {
         $mpi = $this->create([
             '3dsVersion' => MPI::VERSION_TWO,
@@ -196,7 +196,7 @@ class LookUpProcessTest extends BaseTestCase
         $this->assertEquals('COP', MockClientVersionTwo::instance()->lastData()['purchaseCurrency']);
     }
 
-    public function testThrowExceptionItInvalidResponse(): void
+    public function testThrowExceptionItInvalidResponse()
     {
         $mpi = $this->create([
             '3dsVersion' => MPI::VERSION_TWO,
@@ -216,7 +216,7 @@ class LookUpProcessTest extends BaseTestCase
         ]);
     }
 
-    public function testThrowExceptionWhenDoesntHasRecurringFrequency(): void
+    public function testThrowExceptionWhenDoesntHasRecurringFrequency()
     {
         $mpi = $this->create([
             '3dsVersion' => MPI::VERSION_TWO,
@@ -238,7 +238,7 @@ class LookUpProcessTest extends BaseTestCase
         ]);
     }
 
-    public function testThrowExceptionWhenDoesntHasRecurringExpiry(): void
+    public function testThrowExceptionWhenDoesntHasRecurringExpiry()
     {
         $mpi = $this->create([
             '3dsVersion' => MPI::VERSION_TWO,
