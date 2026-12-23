@@ -122,9 +122,16 @@ $rules = [
 ];
 
 $finder = Finder::create()
-    ->notPath('vendor')
+    ->exclude('bootstrap')
+    ->exclude('storage')
+    ->exclude('packages')
+    ->exclude('vendor')
     ->in(getcwd())
     ->name('*.php')
+    ->notName('*.blade.php')
+    ->notName('index.php')
+    ->notName('_ide_helper.php')
+    ->notName('server.php')
     ->ignoreDotFiles(true)
     ->ignoreVCS(true);
 
