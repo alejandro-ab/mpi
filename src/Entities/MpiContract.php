@@ -11,7 +11,7 @@ interface MpiContract
     /**
      * Instantiate the search method according to the version of 3ds.
      * @param  array  $data.
-     * @return Request.
+     * @return Request
      */
     public function lookup(array $data): Request;
 
